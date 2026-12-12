@@ -119,16 +119,19 @@ enum route_scheme {
 // code for both halves in the original capture - which the iD24's ear-mapped
 // layout now explains: single cue codes are the MONO SUMS, sitting two below
 // Main exactly as the iD24's 0x23/0x24 sit below its 0x25/0x26. The same
-// offsets predict this family's true stereo pairs at 0x14/0x15 (cue A) and
-// 0x16/0x17 (cue B), and raw taps at 0x12/0x13 - all unverified, awaiting an
-// owner's ears (docs/TESTING.md), so the verified sums stay in use here.
+// offsets predicted this family's true stereo pairs at 0x14/0x15 (cue A) and
+// 0x16/0x17 (cue B), and raw taps at 0x12/0x13. Cue A's pair is now
+// ear-verified on an iD14 MKII: 0x14 plays the left ear, 0x15 the right, and
+// the level follows the phones knob, not the speaker knob. Cue B's pair and
+// the raw taps are still unverified, awaiting an owner's ears
+// (docs/TESTING.md), so cue B keeps its verified sum.
 inline uint8_t route_code_id14(int out, int source)
 {
   int side = out & 1;
   switch (source) {
     case ROUTE_MAIN:  return 0x1b + side;
     case ROUTE_ALT:   return 0x1d + side;
-    case ROUTE_CUE_A: return 0x19;
+    case ROUTE_CUE_A: return 0x14 + side;
     case ROUTE_CUE_B: return 0x1a;
     case ROUTE_DAW:   return out;
   }
