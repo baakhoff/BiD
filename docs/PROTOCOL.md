@@ -334,6 +334,15 @@ assignments swapped the result. BiD therefore pushes routing on connect
 for the MKII. The first-generation iD14 speaks the same table but keeps
 the cautious flags until an owner of one reports.
 
+The single cue codes in that table are mono sums, as on the iD24, and the
+predicted stereo pair for cue A is now ear-verified on an iD14 MKII. With
+the phones (outputs 4 and 5) written to `0x14` and `0x15`, a beep on DAW 1
+played in the left ear only, a beep on DAW 2 in the right ear only, and the
+level followed the phones knob while the speaker knob did nothing. BiD
+therefore writes `0x14 + side` for Cue A on this family. Cue B's predicted
+pair (`0x16/0x17`) and the raw taps (`0x12/0x13`) have not been listened to
+yet, so Cue B stays on its sum, `0x1a`.
+
 ## A rate change is no time to talk
 
 Switching the sample rate closes the running stream and reopens it at the

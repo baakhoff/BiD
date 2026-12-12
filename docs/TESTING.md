@@ -129,12 +129,14 @@ when the need arises, with exact steps.
   reference for what a finished map looks like.
 - **iD14 MKII** — routing and mixer verified by a tester; the cue codes
   in its table are single codes per cue, which on the iD24 turned out
-  to mean **mono sums**. Its cues are therefore suspected mono. The
-  layout pattern predicts true stereo pairs at `0x14/0x15` (cue A) and
-  `0x16/0x17` (cue B) — an offset copy of where the iD24's pairs sit
-  relative to Main. A per-ear check (step 3) plus one beep hunt would
-  settle it. Bonus for this model: cue-fed outputs bypass the volume
-  knob by design, so the turned-down-knob trap cannot bite here.
+  to mean **mono sums**. The layout pattern predicted true stereo pairs
+  at `0x14/0x15` (cue A) and `0x16/0x17` (cue B) — an offset copy of
+  where the iD24's pairs sit relative to Main. Cue A's pair is now
+  ear-verified (`0x14` left ear, `0x15` right ear, level on the phones
+  knob) and BiD uses it. Cue B's pair is still only a prediction: a
+  per-ear check (step 3) plus one beep hunt would settle it. Bonus for
+  this model: cue-fed outputs bypass the volume knob by design, so the
+  turned-down-knob trap cannot bite here.
 - **iD4 / iD4 MKII** — fixed 2-in/2-out, no mixer or routing to map.
 - **iD22 / iD44 / iD48** — unverified; owners wanted. The iD48 shares
   the iD24's code formula, so its predictions are already written —
